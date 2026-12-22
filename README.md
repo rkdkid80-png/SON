@@ -23,13 +23,14 @@ The backend API runs at `http://localhost:3000`; check `/health` for status. Con
 5. Run `npm run register-commands` once.
 6. Restart with `npm run dev` or `start-all.bat`.
 
-Commands: `/convert`, `/quickconvert`, `/randomskin`, `/steve`, `/alex`, `/skininfo`, `/about`, `/privacy`, `/help`.
+Commands: `/convert`, `/quickconvert`, `/randomskin`, `/legend`, `/steve`, `/alex`, `/skininfo`, `/about`, `/privacy`, `/help`.
 
 ## Features in this repository
 
 - Photo upload validation for JPG, PNG and WEBP.
-- Local pixel-color sampling and synthesis into a 64×64 PNG skin texture.
-- Ten visual style presets and Steve/Alex model selection.
+- Photo-derived pixel texture sampling and synthesis into a 64×64 PNG skin texture.
+- Ten visual style presets, Steve/Alex model selection, and 20 original creator-inspired/fantasy palette themes.
+- `/legend` for a selected creator-inspired theme and `/randomskin` for a chosen or random theme.
 - React + Vite dashboard.
 - Interactive 3D preview with camera angle controls.
 - Pixel editor with brush, eraser, color picker, undo/redo, grid, PNG import and export.
@@ -39,7 +40,7 @@ Commands: `/convert`, `/quickconvert`, `/randomskin`, `/steve`, `/alex`, `/skini
 
 ## Important limitations — read before using
 
-The current photo converter is a deterministic local color-sampling algorithm. It is **not generative AI**, face recognition, or semantic clothing/hair detection. The style presets mainly affect palette and decorative details; they do not guarantee a faithful recreation of the person in the photo.
+The current photo converter is a deterministic local image-processing algorithm. It samples portrait and clothing regions to create photo-derived skin colours and pixel texture, but it is **not generative AI**, face recognition, or semantic clothing/hair detection. Creator themes are fan-inspired colour palettes, not exact recreations or endorsements. Results will vary with the source photo and do not guarantee a faithful likeness.
 
 This is a functional development foundation, not a production-ready hosted service. Discord OAuth2, user accounts, a database, cloud conversion history, authenticated admin tools, automatic retention controls, and a shared production rate-limit store are not implemented. Do not expose the API publicly without adding and reviewing those protections.
 
