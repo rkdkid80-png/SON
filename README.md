@@ -18,7 +18,7 @@ The dashboard proxies API requests to the backend at `http://localhost:3000`.
 
 ## Current features
 
-- Discord slash commands: `/convert`, `/quickconvert`, `/help`.
+- Discord slash commands: `/convert`, `/quickconvert`, `/randomskin`, `/steve`, `/alex`, `/skininfo`, `/about`, `/privacy`, `/help`.
 - JPG, PNG and WEBP upload validation.
 - Local photo color sampling and 64×64 PNG texture synthesis.
 - Steve/Alex selection and style presets.
