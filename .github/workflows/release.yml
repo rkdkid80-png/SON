@@ -1,0 +1,17 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: npm install && npm run typecheck && npm test && npm run build
+      - run: zip -r SKINOVA-source.zip src docs package.json README.md
+      - uses: softprops/action-gh-release@v2
+        with: {files: SKINOVA-source.zip}
