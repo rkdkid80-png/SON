@@ -2,36 +2,50 @@
 
 **YOUR PHOTO. YOUR MINECRAFT SKIN.**
 
-SKINOVA is a Discord.js + TypeScript service with a React skin studio. It can generate a 64×64 Minecraft skin texture from a photo using local color sampling and pixel-art synthesis, then let you preview and edit the texture in the browser.
+SKINOVA is a Discord.js + TypeScript service and React web studio for creating 64×64 Minecraft skin textures, previewing them in 3D, and editing pixels.
 
-## Windows setup
+## Quick start — Windows
 
 1. Install Node.js 20.11 or newer.
-2. Run `install.bat` from the repository root.
-3. Copy `.env.example` to `.env` and configure Discord credentials.
-4. Run `npm run register-commands` once.
-5. Start the backend and Discord bot with `start.bat`.
-6. In another terminal, run `npm run dashboard:install`, then `npm run dashboard:dev`.
-7. Open `http://localhost:5173`.
+2. Download the repository ZIP and extract it.
+3. Run `start-all.bat`.
+4. On first launch, the script installs dependencies and creates `.env` from `.env.example`.
+5. Open `http://localhost:5173` when the dashboard appears.
 
-The dashboard proxies API requests to the backend at `http://localhost:3000`.
+The backend API runs at `http://localhost:3000`; check `/health` for status. Configure Discord credentials in `.env` if you want the bot online. The web studio can run without Discord credentials.
 
-## Current features
+## Discord bot setup
 
-- Discord slash commands: `/convert`, `/quickconvert`, `/randomskin`, `/steve`, `/alex`, `/skininfo`, `/about`, `/privacy`, `/help`.
-- JPG, PNG and WEBP upload validation.
-- Local photo color sampling and 64×64 PNG texture synthesis.
-- Steve/Alex selection and style presets.
-- React dashboard with upload, conversion, style/model controls and download.
-- Interactive 3D skin preview using skinview3d.
-- 64×64 pixel editor with brush, eraser, undo/redo, grid, PNG import and export.
-- HTTP API: `GET /health`, `POST /api/convert`.
+1. Create a Discord application and bot in the Discord Developer Portal.
+2. Copy the bot token and application/client ID into `.env`.
+3. Optionally set `DISCORD_GUILD_ID` for faster guild command registration during development.
+4. Invite the bot with the `bot` and `applications.commands` scopes.
+5. Run `npm run register-commands` once.
+6. Restart with `npm run dev` or `start-all.bat`.
 
-## Important limitations
+Commands: `/convert`, `/quickconvert`, `/randomskin`, `/steve`, `/alex`, `/skininfo`, `/about`, `/privacy`, `/help`.
 
-The photo engine is deterministic local color sampling, not facial recognition or generative AI. It cannot reliably identify clothing, hair, or skin regions in arbitrary photographs. This project is still under development: OAuth2, persistent user history, full admin controls, API rate limiting, retention management, and a production deployment configuration are not yet included. Do not expose the API publicly until those protections are added.
+## Features in this repository
 
-## Commands
+- Photo upload validation for JPG, PNG and WEBP.
+- Local pixel-color sampling and synthesis into a 64×64 PNG skin texture.
+- Ten visual style presets and Steve/Alex model selection.
+- React + Vite dashboard.
+- Interactive 3D preview with camera angle controls.
+- Pixel editor with brush, eraser, color picker, undo/redo, grid, PNG import and export.
+- Discord slash commands for photo conversion, random skins, and PNG inspection.
+- API upload limits, bounded in-memory IP rate limiting and Helmet headers.
+- GitHub Actions CI and Windows ZIP artifact workflow.
+
+## Important limitations — read before using
+
+The current photo converter is a deterministic local color-sampling algorithm. It is **not generative AI**, face recognition, or semantic clothing/hair detection. The style presets mainly affect palette and decorative details; they do not guarantee a faithful recreation of the person in the photo.
+
+This is a functional development foundation, not a production-ready hosted service. Discord OAuth2, user accounts, a database, cloud conversion history, authenticated admin tools, automatic retention controls, and a shared production rate-limit store are not implemented. Do not expose the API publicly without adding and reviewing those protections.
+
+Source photos are processed in memory and are not intentionally saved. Avoid uploading sensitive photographs. Never commit `.env` or bot credentials.
+
+## Development and verification
 
 ```bash
 npm install
@@ -42,4 +56,4 @@ npm run dashboard:install
 npm run dashboard:build
 ```
 
-See `docs/` for setup, architecture, format and security notes. Never commit `.env` or bot credentials.
+See `docs/` for architecture, installation, security, skin format and Discord setup.
