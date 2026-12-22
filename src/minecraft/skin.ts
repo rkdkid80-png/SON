@@ -4,33 +4,34 @@ import {randomInt} from 'node:crypto';
 
 export type SkinModel='steve'|'alex';
 export type SkinStyle='classic'|'anime'|'cartoon'|'realistic'|'pvp'|'hoodie'|'medieval'|'futuristic'|'casual'|'fantasy';
-export type SkinTheme='wemmbu'|'flamefrags'|'technoblade'|'dream'|'fruitberries'|'clownpierce'|'purpled'|'rekrap'|'camman18'|'minute_tech'|'nether_knight'|'ender_assassin'|'frost_guardian'|'emerald_warrior'|'ocean_ranger'|'cyber_void'|'royal_champion'|'red_pvp'|'shadow_ninja'|'sunset_warrior';
+export type SkinTheme='astral_archon'|'prism_wraith'|'lunar_sentinel'|'storm_circuit'|'ember_oracle'|'glacier_knight'|'mossbound_ranger'|'solar_paladin'|'void_cartographer'|'crystal_revenant'|'royal_tempest'|'copper_phantom'|'neon_nomad'|'sakura_guardian'|'abyssal_mage'|'obsidian_vanguard'|'aurora_duelist'|'desert_warden'|'celestial_monk'|'thunder_scribe';
 type RGB=[number,number,number];
 type Palette={hair:RGB;skin:RGB;cloth:RGB;accent:RGB;boots:RGB};
 const clamp=(v:number)=>Math.max(0,Math.min(255,Math.round(v)));
 const shade=(c:RGB,k:number):RGB=>c.map(v=>clamp(v*k)) as RGB;
 const mix=(a:RGB,b:RGB,t:number):RGB=>a.map((v,i)=>clamp(v*(1-t)+b[i]*t)) as RGB;
-const THEME_NAMES:SkinTheme[]=['wemmbu','flamefrags','technoblade','dream','fruitberries','clownpierce','purpled','rekrap','camman18','minute_tech','nether_knight','ender_assassin','frost_guardian','emerald_warrior','ocean_ranger','cyber_void','royal_champion','red_pvp','shadow_ninja','sunset_warrior'];
-const THEMES:Record<SkinTheme,Palette>={
- wemmbu:{hair:[48,35,30],skin:[218,169,132],cloth:[35,39,53],accent:[235,190,75],boots:[25,25,35]},
- flamefrags:{hair:[35,24,22],skin:[211,157,120],cloth:[110,28,28],accent:[255,105,35],boots:[35,22,20]},
- technoblade:{hair:[238,220,205],skin:[231,183,148],cloth:[150,35,42],accent:[245,205,95],boots:[65,35,38]},
- dream:{hair:[112,76,48],skin:[230,190,155],cloth:[45,130,75],accent:[175,230,130],boots:[35,75,48]},
- fruitberries:{hair:[95,56,36],skin:[225,177,145],cloth:[42,125,125],accent:[110,230,210],boots:[25,65,70]},
- clownpierce:{hair:[225,220,210],skin:[225,185,160],cloth:[35,35,43],accent:[180,35,45],boots:[20,20,25]},
- purpled:{hair:[50,35,65],skin:[222,177,148],cloth:[85,55,145],accent:[190,120,255],boots:[30,20,55]},
- rekrap:{hair:[75,48,32],skin:[220,172,135],cloth:[100,75,55],accent:[210,170,100],boots:[50,35,25]},
- camman18:{hair:[100,65,38],skin:[225,180,145],cloth:[70,105,55],accent:[170,205,85],boots:[35,55,30]},
- minute_tech:{hair:[55,40,30],skin:[220,175,140],cloth:[45,65,100],accent:[100,170,245],boots:[25,35,60]},
- nether_knight:{hair:[45,18,18],skin:[150,90,80],cloth:[85,25,30],accent:[255,80,35],boots:[35,15,20]},
- ender_assassin:{hair:[25,20,45],skin:[170,145,190],cloth:[30,25,55],accent:[170,80,255],boots:[15,10,30]},
- frost_guardian:{hair:[205,225,240],skin:[220,205,195],cloth:[65,115,155],accent:[155,235,255],boots:[35,65,95]},
- emerald_warrior:{hair:[45,65,40],skin:[205,165,130],cloth:[25,100,65],accent:[100,255,155],boots:[20,55,35]},
- ocean_ranger:{hair:[30,65,85],skin:[215,175,145],cloth:[25,85,125],accent:[70,210,235],boots:[20,45,70]},
- cyber_void:{hair:[25,20,35],skin:[185,165,195],cloth:[35,30,55],accent:[0,245,220],boots:[15,15,30]},
- royal_champion:{hair:[90,55,30],skin:[225,185,150],cloth:[75,40,105],accent:[245,195,75],boots:[45,25,65]},
- red_pvp:{hair:[40,25,25],skin:[215,165,135],cloth:[115,25,35],accent:[255,70,75],boots:[35,15,20]},
- shadow_ninja:{hair:[20,20,28],skin:[175,145,125],cloth:[30,30,38],accent:[115,90,180],boots:[12,12,18]},
+const THEME_NAMES:SkinTheme[]=["astral_archon","prism_wraith","lunar_sentinel","storm_circuit","ember_oracle","glacier_knight","mossbound_ranger","solar_paladin","void_cartographer","crystal_revenant","royal_tempest","copper_phantom","neon_nconst THEMES:Record<SkinTheme,Palette>={
+ astral_archon:{hair:[35,28,65],skin:[205,175,150],cloth:[55,45,105],accent:[170,125,255],boots:[25,20,50]},
+ prism_wraith:{hair:[40,35,65],skin:[215,180,155],cloth:[75,55,125],accent:[70,245,220],boots:[30,20,55]},
+ lunar_sentinel:{hair:[190,205,225],skin:[225,195,175],cloth:[55,70,110],accent:[155,205,255],boots:[25,35,65]},
+ storm_circuit:{hair:[35,45,65],skin:[195,155,130],cloth:[40,65,95],accent:[90,195,255],boots:[20,30,45]},
+ ember_oracle:{hair:[75,30,25],skin:[215,165,130],cloth:[95,35,30],accent:[255,145,55],boots:[35,18,18]},
+ glacier_knight:{hair:[185,220,240],skin:[225,195,175],cloth:[75,125,165],accent:[180,245,255],boots:[35,65,95]},
+ mossbound_ranger:{hair:[55,75,45],skin:[205,165,130],cloth:[45,95,65],accent:[150,205,95],boots:[25,45,30]},
+ solar_paladin:{hair:[125,85,45],skin:[225,185,145],cloth:[165,115,45],accent:[255,220,105],boots:[65,40,25]},
+ void_cartographer:{hair:[25,20,45],skin:[175,155,190],cloth:[35,30,65],accent:[145,95,255],boots:[15,12,28]},
+ crystal_revenant:{hair:[75,65,95],skin:[215,185,170],cloth:[95,85,125],accent:[230,120,220],boots:[40,35,65]},
+ royal_tempest:{hair:[45,65,90],skin:[220,180,145],cloth:[55,85,125],accent:[255,185,75],boots:[25,40,65]},
+ copper_phantom:{hair:[100,65,40],skin:[205,160,125],cloth:[105,75,45],accent:[230,165,90],boots:[45,30,20]},
+ neon_nomad:{hair:[25,25,40],skin:[190,165,175],cloth:[35,35,60],accent:[40,245,220],boots:[15,18,30]},
+ sakura_guardian:{hair:[95,45,70],skin:[230,190,170],cloth:[145,65,105],accent:[255,165,195],boots:[55,25,45]},
+ abyssal_mage:{hair:[25,50,65],skin:[175,155,145],cloth:[25,75,95],accent:[60,210,230],boots:[12,35,45]},
+ obsidian_vanguard:{hair:[35,35,42],skin:[180,155,135],cloth:[55,55,65],accent:[190,150,110],boots:[20,20,25]},
+ aurora_duelist:{hair:[105,125,150],skin:[220,190,170],cloth:[75,90,135],accent:[170,235,255],boots:[35,45,75]},
+ desert_warden:{hair:[135,85,45],skin:[215,165,125],cloth:[145,90,45],accent:[245,190,105],boots:[60,35,20]},
+ celestial_monk:{hair:[65,45,90],skin:[215,185,175],cloth:[75,55,120],accent:[200,165,255],boots:[35,25,55]},
+ thunder_scribe:{hair:[45,65,75],skin:[205,165,135],cloth:[45,85,105],accent:[255,205,95],boots:[25,45,55]}
+};oots:[12,12,18]},
  sunset_warrior:{hair:[80,40,30],skin:[225,170,135],cloth:[145,55,45],accent:[255,170,65],boots:[55,30,25]}
 };
 function fill(p:PNG,x:number,y:number,w:number,h:number,c:RGB,a=255){
@@ -50,8 +51,8 @@ function styleAccent(style:SkinStyle):RGB{
  const a:Record<SkinStyle,RGB>={classic:[70,120,190],anime:[235,115,155],cartoon:[245,185,55],realistic:[85,115,90],pvp:[115,65,210],hoodie:[120,70,180],medieval:[180,140,70],futuristic:[60,220,220],casual:[70,160,115],fantasy:[155,100,220]};return a[style];
 }
 export async function generateSkin(photo:Buffer,style:SkinStyle='classic',model:SkinModel='steve'){
- const {data}=await sharp(photo).rotate().resize(32,32,{fit:'cover',position:'attention'}).flatten({background:'#777777'}).removeAlpha().raw().toBuffer({resolveWithObject:true});
- const hair=average(data,8,1,16,6),face=average(data,8,8,16,12),clothes=average(data,4,21,24,10);
+ const {data}=await sharp(photo,{limitInputPixels:20_000_000}).rotate().resize(32,32,{fit:'cover',position:'attention',kernel:'lanczos3'}).modulate({saturation:1.08}).sharpen({sigma:0.7}).flatten({background:'#777777'}).removeAlpha().raw().toBuffer({resolveWithObject:true});
+ const hair=average(data,8,1,16,6),face=mix(average(data,10,8,12,12),average(data,8,8,16,12),.35),clothes=mix(average(data,4,21,24,10),average(data,4,18,24,13),.25);
  const p=new PNG({width:64,height:64});p.data.fill(0);
  const accent=styleAccent(style),boots:RGB=style==='medieval'?[75,55,40]:[35,35,48];
  // Head: photo-derived skin pixels, hair cap, ears and simple readable eyes.
@@ -90,11 +91,7 @@ export async function generateRandomSkin(style:SkinStyle='classic',model:SkinMod
  const p=PNG.sync.read(out);
  // Add a recognisable theme accent to the chest and sleeve details.
  fill(p,22,22,2,4,pal.accent);fill(p,21,27,6,1,shade(pal.cloth,.62));fill(p,40,20,2,5,pal.accent);
- if(chosen==='wemmbu'){fill(p,20,18,8,1,pal.accent);fill(p,24,23,1,3,[245,220,150]);}
- if(chosen==='flamefrags'){fill(p,20,20,1,8,[255,95,30]);fill(p,27,20,1,8,[255,95,30]);}
- if(chosen==='technoblade'){fill(p,40,0,8,3,[235,220,205]);fill(p,20,21,8,2,[170,35,45]);}
- if(chosen==='dream'){fill(p,20,20,8,2,[80,190,100]);}
- if(chosen==='clownpierce'){fill(p,9,11,2,1,[190,25,45]);fill(p,13,11,2,1,[190,25,45]);}
+
  const result=PNG.sync.write(p);await validateSkin(result);return result;
 }
 export async function validateSkin(buffer:Buffer){
