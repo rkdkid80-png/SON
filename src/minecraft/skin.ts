@@ -55,8 +55,8 @@ export async function generateSkin(photo:Buffer,style:SkinStyle='classic',model:
  box(p,16,48,4,12,4,shade(clothes,.88));
  box(p,32,48,armWidth,12,4,shade(clothes,.95));
  // Hands and footwear occupy the bottom rows of each limb's front UV.
- fill(p,44,26,armWidth,2,face);fill(p,4,26,4,2,face);
- fill(p,20,58,4,2,boots);fill(p,36,58,armWidth,2,boots);
+ fill(p,44,30,armWidth,2,face);fill(p,36,62,armWidth,2,face);
+ fill(p,4,30,4,2,boots);fill(p,20,62,4,2,boots);
  // Style-specific hoodie hood and futuristic/medieval accents on the jacket front.
  if(style==='hoodie'){fill(p,20,16,8,2,shade(hair,.85));fill(p,22,24,1,3,[35,35,45]);fill(p,25,24,1,3,[35,35,45]);}
  if(style==='futuristic'){fill(p,20,20,1,8,[90,245,255]);fill(p,27,20,1,8,[90,245,255]);}
