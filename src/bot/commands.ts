@@ -1,4 +1,4 @@
-import {SlashCommandBuilder,EmbedBuilder,AttachmentBuilder,ActionRowBuilder,ButtonBuilder,ButtonStyle,type ChatInputCommandInteraction} from 'discord.js';
+import {SlashCommandBuilder,EmbedBuilder,AttachmentBuilder,type ChatInputCommandInteraction} from 'discord.js';
 import {generateSkin,generateRandomSkin,validateSkin,type SkinModel,type SkinStyle,type SkinTheme} from '../minecraft/skin.js';
 import {validatePhoto} from '../security/uploads.js';
 import {config} from '../config.js';
@@ -32,7 +32,7 @@ export const commands=[
  new SlashCommandBuilder().setName('convert').setDescription('Create a detailed Minecraft skin from a photo').addAttachmentOption(o=>o.setName('photo').setDescription('Clear portrait or full-body photo (JPG, PNG, WEBP)').setRequired(true)).addStringOption(o=>o.setName('style').setDescription('Visual style').addChoices(...styleChoices)).addStringOption(o=>o.setName('model').setDescription('Arm model').addChoices(...modelChoices)),
  new SlashCommandBuilder().setName('quickconvert').setDescription('Quick photo-to-skin conversion').addAttachmentOption(o=>o.setName('photo').setDescription('Photo').setRequired(true)),
  new SlashCommandBuilder().setName('randomskin').setDescription('Generate a random themed Minecraft skin').addStringOption(o=>o.setName('theme').setDescription('Choose an original SKINOVA theme').addChoices(...themes)).addStringOption(o=>o.setName('style').setDescription('Skin style').addChoices(...styleChoices)).addStringOption(o=>o.setName('model').setDescription('Arm model').addChoices(...modelChoices)),
- new SlashCommandBuilder().setName('legend').setDescription('Generate a creator-inspired legend skin').addStringOption(o=>o.setName('theme').setDescription('Choose a legend theme').setRequired(true).addChoices(...themes)).addStringOption(o=>o.setName('model').setDescription('Arm model').addChoices(...modelChoices)),
+ new SlashCommandBuilder().setName('legend').setDescription('Generate an original SKINOVA legend skin').addStringOption(o=>o.setName('theme').setDescription('Choose a legend theme').setRequired(true).addChoices(...themes)).addStringOption(o=>o.setName('model').setDescription('Arm model').addChoices(...modelChoices)),
  new SlashCommandBuilder().setName('steve').setDescription('Generate a random classic-arm skin').addStringOption(o=>o.setName('style').setDescription('Skin style').addChoices(...styleChoices)),
  new SlashCommandBuilder().setName('alex').setDescription('Generate a random slim-arm skin').addStringOption(o=>o.setName('style').setDescription('Skin style').addChoices(...styleChoices)),
  new SlashCommandBuilder().setName('skininfo').setDescription('Inspect a Minecraft skin PNG').addAttachmentOption(o=>o.setName('skin').setDescription('64x64 Minecraft skin PNG').setRequired(true)),
@@ -42,8 +42,7 @@ export const commands=[
 ];
 async function sendSkin(i:ChatInputCommandInteraction,skin:Buffer,title:string,description:string){
  const embed=new EmbedBuilder().setColor(0x9b6bff).setAuthor({name:'SKINOVA  •  MINECRAFT SKIN STUDIO'}).setTitle(title).setDescription(description).setImage('attachment://skinova.png').addFields({name:'TEXTURE',value:'64 × 64 PNG',inline:true},{name:'READY TO USE',value:'Download and upload in your Minecraft profile.',inline:true}).setFooter({text:'Made by Sinan  •  Your photo. Your Minecraft skin.'}).setTimestamp();
- const row=new ActionRowBuilder<ButtonBuilder>().addComponents(new ButtonBuilder().setLabel('Create another skin').setStyle(ButtonStyle.Primary).setCustomId('skinova_create_another'));
- await i.editReply({embeds:[embed],files:[new AttachmentBuilder(skin,{name:'skinova.png'})],components:[row]});
+ await i.editReply({embeds:[embed],files:[new AttachmentBuilder(skin,{name:'skinova.png'})]});
 }
 export async function runCommand(i:ChatInputCommandInteraction){
  if(i.commandName==='help'){
