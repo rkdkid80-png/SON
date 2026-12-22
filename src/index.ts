@@ -1,0 +1,1 @@
+import {config} from './config.js';import {createServer} from './server.js';import {startBot} from './bot/client.js';createServer().listen(config.PORT,()=>console.log('SKINOVA API on port '+config.PORT));await startBot();
