@@ -11,7 +11,10 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "register-commands": "tsx src/bot/register.ts"
+    "register-commands": "tsx src/bot/register.ts",
+    "dashboard:install": "npm --prefix dashboard install",
+    "dashboard:dev": "npm --prefix dashboard run dev",
+    "dashboard:build": "npm --prefix dashboard run build"
   },
   "dependencies": {
     "discord.js": "^14.19.3",
