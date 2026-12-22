@@ -1,16 +1,27 @@
 name: Windows build
-on: {workflow_dispatch: {}}
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
 jobs:
   build:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: {node-version: 20}
+        with:
+          node-version: 20
       - run: npm install
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      - run: Compress-Archive -Path package.json,dist,docs,*.bat,.env.example -DestinationPath SKINOVA.zip
+      - run: npm --prefix dashboard install
+      - run: npm run dashboard:build
+      - name: Package project
+        shell: pwsh
+        run: Compress-Archive -Path package.json,package-lock.json,src,dist,docs,dashboard/package.json,dashboard/package-lock.json,dashboard/dist,*.bat,README.md,.env.example -DestinationPath SKINOVA.zip -Force
       - uses: actions/upload-artifact@v4
-        with: {name: SKINOVA, path: SKINOVA.zip}
+        with:
+          name: SKINOVA-Windows-Source-and-Dashboard
+          path: SKINOVA.zip
+          retention-days: 14
