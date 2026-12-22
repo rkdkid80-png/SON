@@ -2,35 +2,44 @@
 
 **YOUR PHOTO. YOUR MINECRAFT SKIN.**
 
-SKINOVA is a Discord.js + TypeScript application that turns an uploaded photo into a valid 64×64 Minecraft skin texture. The first implementation focuses on the reliable core: secure image validation, deterministic pixel-art skin generation, downloadable PNG output, Discord slash commands, and an HTTP API. An AI provider can be configured later without changing the skin-format engine.
+SKINOVA is a Discord.js + TypeScript service with a React skin studio. It can generate a 64×64 Minecraft skin texture from a photo using local color sampling and pixel-art synthesis, then let you preview and edit the texture in the browser.
 
-## Requirements
-- Node.js 20.11 or newer
-- Discord application/bot credentials for Discord features
+## Windows setup
 
-## Quick start (Windows)
-1. Install Node.js 20.11+.
-2. Run `install.bat`.
-3. Copy `.env.example` to `.env` and fill in your Discord token, application ID and (optionally) guild ID.
+1. Install Node.js 20.11 or newer.
+2. Run `install.bat` from the repository root.
+3. Copy `.env.example` to `.env` and configure Discord credentials.
 4. Run `npm run register-commands` once.
-5. Run `start.bat`.
+5. Start the backend and Discord bot with `start.bat`.
+6. In another terminal, run `npm run dashboard:install`, then `npm run dashboard:dev`.
+7. Open `http://localhost:5173`.
+
+The dashboard proxies API requests to the backend at `http://localhost:3000`.
+
+## Current features
+
+- Discord slash commands: `/convert`, `/quickconvert`, `/help`.
+- JPG, PNG and WEBP upload validation.
+- Local photo color sampling and 64×64 PNG texture synthesis.
+- Steve/Alex selection and style presets.
+- React dashboard with upload, conversion, style/model controls and download.
+- Interactive 3D skin preview using skinview3d.
+- 64×64 pixel editor with brush, eraser, undo/redo, grid, PNG import and export.
+- HTTP API: `GET /health`, `POST /api/convert`.
+
+## Important limitations
+
+The photo engine is deterministic local color sampling, not facial recognition or generative AI. It cannot reliably identify clothing, hair, or skin regions in arbitrary photographs. This project is still under development: OAuth2, persistent user history, full admin controls, API rate limiting, retention management, and a production deployment configuration are not yet included. Do not expose the API publicly until those protections are added.
 
 ## Commands
-- `/convert photo style model` — generate a valid Minecraft skin PNG from an uploaded photo.
-- `/quickconvert photo` — use default style and Steve model.
-- `/help` — show usage and privacy notes.
 
-The converter uses local image analysis and deterministic pixel-art synthesis. It does not claim to perform AI face recognition or call an external image-generation API. Uploaded photos are processed in memory and are not stored; generated skins are saved under `data/skins` until removed by the owner.
-
-## HTTP API
-`POST /api/convert` accepts multipart form data with a `photo` file and optional `style` and `model` fields. It returns a PNG download. `GET /health` reports service status.
-
-## Development
 ```bash
 npm install
-npm run dev
+npm run typecheck
 npm test
 npm run build
+npm run dashboard:install
+npm run dashboard:build
 ```
 
-See `docs/` for format, architecture, Discord setup, security and deployment notes. Never commit `.env` or bot credentials.
+See `docs/` for setup, architecture, format and security notes. Never commit `.env` or bot credentials.
