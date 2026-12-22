@@ -1,4 +1,4 @@
-import{useEffect,useRef,useState}from'react';
+import{useEffect,useRef,useState,type PointerEvent}from'react';
 type Props={skinUrl:string|null,onChange:(url:string)=>void};
 export default function PixelEditor({skinUrl,onChange}:Props){
  const canvas=useRef<HTMLCanvasElement>(null),fileInput=useRef<HTMLInputElement>(null);
@@ -7,7 +7,7 @@ export default function PixelEditor({skinUrl,onChange}:Props){
  const snapshot=()=>{const c=canvas.current;if(!c)return;setHistory(h=>[...h.slice(-29),c.getContext('2d')!.getImageData(0,0,64,64)]);setFuture([]);};
  const publish=()=>{const c=canvas.current;if(!c)return;c.toBlob(b=>{if(b)onChange(URL.createObjectURL(b));},'image/png');};
  useEffect(()=>{const c=canvas.current;if(!c)return;const ctx=c.getContext('2d')!;ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,64,64);if(skinUrl){const img=new Image();img.onload=()=>ctx.drawImage(img,0,0,64,64);img.src=skinUrl;}},[skinUrl]);
- const point=(e:React.PointerEvent<HTMLCanvasElement>)=>{const c=canvas.current;if(!c)return;const r=c.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*64),y=Math.floor((e.clientY-r.top)/r.height*64);if(x<0||y<0||x>63||y>63)return;const ctx=c.getContext('2d')!;if(tool==='erase')ctx.clearRect(x,y,1,1);else{ctx.fillStyle=color;ctx.fillRect(x,y,1,1);}};
+ const point=(e:PointerEvent<HTMLCanvasElement>)=>{const c=canvas.current;if(!c)return;const r=c.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*64),y=Math.floor((e.clientY-r.top)/r.height*64);if(x<0||y<0||x>63||y>63)return;const ctx=c.getContext('2d')!;if(tool==='erase')ctx.clearRect(x,y,1,1);else{ctx.fillStyle=color;ctx.fillRect(x,y,1,1);}};
  const undo=()=>{const c=canvas.current,last=history[history.length-1];if(!c||!last)return;setFuture(f=>[...f,c.getContext('2d')!.getImageData(0,0,64,64)]);c.getContext('2d')!.putImageData(last,0,0);setHistory(h=>h.slice(0,-1));publish();};
  const redo=()=>{const c=canvas.current,last=future[future.length-1];if(!c||!last)return;setHistory(h=>[...h,c.getContext('2d')!.getImageData(0,0,64,64)]);c.getContext('2d')!.putImageData(last,0,0);setFuture(f=>f.slice(0,-1));publish();};
  const importPng=(file?:File)=>{if(!file)return;const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{const c=canvas.current;if(img.width!==64||img.height!==64){window.alert('Minecraft skin PNGs must be exactly 64 × 64 pixels.');URL.revokeObjectURL(url);return;}if(c){snapshot();const ctx=c.getContext('2d')!;ctx.clearRect(0,0,64,64);ctx.imageSmoothingEnabled=false;ctx.drawImage(img,0,0,64,64);publish();}URL.revokeObjectURL(url);};img.onerror=()=>URL.revokeObjectURL(url);img.src=url;};
