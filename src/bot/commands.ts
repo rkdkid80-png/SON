@@ -1,4 +1,4 @@
-import {SlashCommandBuilder,EmbedBuilder,AttachmentBuilder,type ChatInputCommandInteraction} from 'discord.js';
+import {SlashCommandBuilder,EmbedBuilder,AttachmentBuilder,ActionRowBuilder,ButtonBuilder,ButtonStyle,type ChatInputCommandInteraction} from 'discord.js';
 import {generateSkin,generateRandomSkin,validateSkin,type SkinModel,type SkinStyle,type SkinTheme} from '../minecraft/skin.js';
 import {validatePhoto} from '../security/uploads.js';
 import {config} from '../config.js';
@@ -31,11 +31,19 @@ export const commands=[
  new SlashCommandBuilder().setName('help').setDescription('Show SKINOVA commands')
 ];
 async function sendSkin(i:ChatInputCommandInteraction,skin:Buffer,title:string,description:string){
- await i.editReply({embeds:[new EmbedBuilder().setColor(0x8b5cf6).setTitle(title).setDescription(description).setImage('attachment://skinova.png')],files:[new AttachmentBuilder(skin,{name:'skinova.png'})]});
+ const embed=new EmbedBuilder().setColor(0x9b6bff).setAuthor({name:'SKINOVA  •  MINECRAFT SKIN STUDIO'}).setTitle(title).setDescription(description).setImage('attachment://skinova.png').addFields({name:'TEXTURE',value:'64 × 64 PNG',inline:true},{name:'READY TO USE',value:'Download and upload in your Minecraft profile.',inline:true}).setFooter({text:'Made by Sinan  •  Your photo. Your Minecraft skin.'}).setTimestamp();
+ const row=new ActionRowBuilder<ButtonBuilder>().addComponents(new ButtonBuilder().setLabel('Source code').setStyle(ButtonStyle.Link).setURL('https://github.com/rkdkid80-png/SON'));
+ await i.editReply({embeds:[embed],files:[new AttachmentBuilder(skin,{name:'skinova.png'})],components:[row]});
 }
 export async function runCommand(i:ChatInputCommandInteraction){
  if(i.commandName==='help'){
-  await i.reply({ephemeral:true,embeds:[new EmbedBuilder().setColor(0x8b5cf6).setTitle('SKINOVA').setDescription('YOUR PHOTO. YOUR MINECRAFT SKIN.\n\n**Photo:** /convert, /quickconvert\n**Create:** /randomskin, /legend, /steve, /alex\n**Tools:** /skininfo\n**Info:** /about, /privacy')]});return;
+  const embed=new EmbedBuilder().setColor(0x9b6bff).setAuthor({name:'SKINOVA  •  YOUR MINECRAFT SKIN STUDIO'}).setTitle('Command Center').setDescription('Create, customize and inspect Minecraft skins — right inside Discord.').addFields(
+   {name:'PHOTO CONVERSION',value:'\`/convert\` — detailed photo-to-skin\\n\`/quickconvert\` — fast conversion'},
+   {name:'SKIN GENERATOR',value:'\`/randomskin\` — choose from 20 themes\\n\`/legend\` — creator-inspired theme picker\\n\`/steve\` — classic arm model\\n\`/alex\` — slim arm model'},
+   {name:'SKIN TOOLS',value:'\`/skininfo\` — inspect a skin PNG\\n\`/about\` — about SKINOVA\\n\`/privacy\` — upload handling'}
+  ).setFooter({text:'SKINOVA • Built by Sinan'}).setTimestamp();
+  const row=new ActionRowBuilder<ButtonBuilder>().addComponents(new ButtonBuilder().setLabel('GitHub').setStyle(ButtonStyle.Link).setURL('https://github.com/rkdkid80-png/SON'));
+  await i.reply({embeds:[embed],components:[row]});return;
  }
  if(i.commandName==='about'){await i.reply({ephemeral:true,embeds:[new EmbedBuilder().setColor(0x8b5cf6).setTitle('About SKINOVA').setDescription('SKINOVA creates 64×64 Minecraft skin textures with photo-derived colour and texture sampling, plus themed original random skins. The photo converter is local image processing, not generative AI.')]});return;}
  if(i.commandName==='privacy'){await i.reply({ephemeral:true,embeds:[new EmbedBuilder().setColor(0x8b5cf6).setDescription('Source photos are processed in memory and are not intentionally saved by the bot. Generated skin textures are returned as Discord attachments. Avoid uploading sensitive photographs.')]});return;}
