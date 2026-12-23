@@ -23,7 +23,7 @@ function adminEmbed(client:Client){
   {name:'⚙️ RUNTIME',value:'Uptime: **'+formatUptime(process.uptime())+'**\nServers: **'+client.guilds.cache.size+'**\nNode: **'+process.version+'**',inline:true},
   {name:'✨ STUDIO FEATURES',value:'Photo conversion · Original skin themes · 3D web preview · Pixel Lab',inline:false},
   {name:'🔐 SECURITY',value:'Owner-only access is checked again for every button. These controls do not change server roles, permissions or member data.',inline:false}
- ).setThumbnail('https://raw.githubusercontent.com/rkdkid80-png/SON/main/dashboard/public/skinova-logo.svg'));
+ ));
 }
 function adminButtons(){
  return [new ActionRowBuilder<ButtonBuilder>().addComponents(
