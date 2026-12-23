@@ -15,7 +15,9 @@
     "dashboard:install": "npm --prefix dashboard install",
     "dashboard:dev": "npm --prefix dashboard run dev",
     "dashboard:build": "npm --prefix dashboard run build",
-    "dashboard:preview": "npm --prefix dashboard run preview -- --host 0.0.0.0"
+    "dashboard:preview": "npm --prefix dashboard run preview -- --host 0.0.0.0",
+    "prestart": "npm run build",
+    "start": "node dist/index.js"
   },
   "dependencies": {
     "discord.js": "^14.19.3",
