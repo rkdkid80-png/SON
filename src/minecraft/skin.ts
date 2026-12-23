@@ -34,17 +34,38 @@ const THEMES:Record<SkinTheme,Palette>={
 function fill(p:PNG,x:number,y:number,w:number,h:number,c:RGB,a=255){for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++){if(xx<0||yy<0||xx>=64||yy>=64)continue;const i=(yy*64+xx)*4;p.data[i]=c[0];p.data[i+1]=c[1];p.data[i+2]=c[2];p.data[i+3]=a;}}
 function box(p:PNG,u:number,v:number,w:number,h:number,d:number,c:RGB){fill(p,u,v+d,d,h,shade(c,.78));fill(p,u+d,v+d,w,h,c);fill(p,u+d+w,v+d,d,h,shade(c,.88));fill(p,u+2*d+w,v+d,w,h,shade(c,.68));fill(p,u+d,v,w,d,shade(c,1.14));fill(p,u+d+w,v,w,d,shade(c,.62));}
 function average(data:Buffer,x0:number,y0:number,w:number,h:number):RGB{let r=0,g=0,b=0,n=0;for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++){const i=(y*32+x)*3;r+=data[i]??0;g+=data[i+1]??0;b+=data[i+2]??0;n++;}return n?[Math.round(r/n),Math.round(g/n),Math.round(b/n)]:[128,128,128];}
+function sampledPatch(p:PNG,destX:number,destY:number,destW:number,destH:number,data:Buffer,srcX:number,srcY:number,srcW:number,srcH:number,blend:number){
+ for(let y=0;y<destH;y++)for(let x=0;x<destW;x++){
+  const sx=Math.min(31,Math.max(0,Math.floor(srcX+(x+.5)*srcW/destW)));
+  const sy=Math.min(31,Math.max(0,Math.floor(srcY+(y+.5)*srcH/destH)));
+  const si=(sy*32+sx)*3,di=((destY+y)*64+destX+x)*4;
+  const sample:RGB=[data[si]??128,data[si+1]??128,data[si+2]??128];
+  const base:RGB=[p.data[di]??128,p.data[di+1]??128,p.data[di+2]??128];
+  const c=mix(base,sample,blend);p.data[di]=c[0];p.data[di+1]=c[1];p.data[di+2]=c[2];p.data[di+3]=255;
+ }
+}
 function styleAccent(style:SkinStyle):RGB{const a:Record<SkinStyle,RGB>={classic:[70,120,190],anime:[235,115,155],cartoon:[245,185,55],realistic:[85,115,90],pvp:[115,65,210],hoodie:[120,70,180],medieval:[180,140,70],futuristic:[60,220,220],casual:[70,160,115],fantasy:[155,100,220]};return a[style];}
 export async function generateSkin(photo:Buffer,style:SkinStyle='classic',model:SkinModel='steve'){
  const {data}=await sharp(photo,{limitInputPixels:25000000}).rotate().resize(32,32,{fit:'cover',position:'attention'}).flatten({background:'#777777'}).removeAlpha().modulate({brightness:1.02,saturation:1.08}).raw().toBuffer({resolveWithObject:true});
  const hair=mix(average(data,8,1,16,6),[43,31,27],.14),face=mix(average(data,8,8,16,12),[214,171,145],.2),clothes=mix(average(data,4,21,24,10),styleAccent(style),style==='realistic'?.08:.2);
  const p=new PNG({width:64,height:64});p.data.fill(0);const accent=styleAccent(style),boots:RGB=style==='medieval'?[75,55,40]:[35,35,48];
- box(p,0,0,8,8,8,face);fill(p,8,8,8,2,hair);fill(p,8,10,2,4,shade(hair,.82));fill(p,14,10,2,4,shade(hair,.82));
+ box(p,0,0,8,8,8,face);
+ // Add a small, softened sample of the source portrait to the front-facing UV panels.
+ // This preserves a recognisable colour layout without pretending to perform face segmentation.
+ sampledPatch(p,8,9,8,6,data,10,5,12,13,style==='realistic'?.52:.34);
+ fill(p,8,8,8,2,hair);fill(p,8,10,2,4,shade(hair,.82));fill(p,14,10,2,4,shade(hair,.82));
  fill(p,9,11,2,1,[245,245,235]);fill(p,13,11,2,1,[245,245,235]);fill(p,10,11,1,1,[35,45,65]);fill(p,14,11,1,1,[35,45,65]);fill(p,11,13,2,1,mix(face,[70,40,35],.35));fill(p,10,14,4,1,shade(face,.72));
  fill(p,40,0,8,8,shade(hair,1.05));fill(p,40,8,8,2,hair);fill(p,32,8,8,2,shade(hair,.9));fill(p,48,8,8,2,shade(hair,.9));fill(p,56,8,8,2,shade(hair,.75));
- box(p,16,16,8,12,4,clothes);fill(p,22,22,2,4,accent);fill(p,21,27,6,1,shade(clothes,.68));const arm=model==='alex'?3:4;
- box(p,40,16,arm,12,4,shade(clothes,.92));box(p,0,16,4,12,4,shade(clothes,.82));box(p,16,48,4,12,4,shade(clothes,.88));box(p,32,48,arm,12,4,shade(clothes,.95));
- fill(p,44,30,arm,2,face);fill(p,36,62,arm,2,face);fill(p,4,30,4,2,face);fill(p,20,62,4,2,face);fill(p,4,28,4,2,boots);fill(p,20,60,4,2,boots);
+ box(p,16,16,8,12,4,clothes);
+ sampledPatch(p,20,20,8,12,data,8,17,16,14,style==='realistic'?.42:.25);
+ fill(p,22,22,2,4,accent);fill(p,21,27,6,1,shade(clothes,.68));
+ const arm=model==='alex'?3:4;
+ box(p,40,16,arm,12,4,shade(clothes,.92));box(p,0,16,4,12,4,shade(clothes,.82));
+ sampledPatch(p,44,20,arm,10,data,4,18,5,12,.22);sampledPatch(p,4,20,4,10,data,23,18,5,12,.22);
+ box(p,16,48,4,12,4,shade(clothes,.88));box(p,32,48,arm,12,4,shade(clothes,.95));
+ sampledPatch(p,20,52,4,10,data,8,22,7,10,.18);sampledPatch(p,36,52,arm,10,data,17,22,7,10,.18);
+ fill(p,44,30,arm,2,face);fill(p,36,62,arm,2,face);fill(p,4,30,4,2,face);fill(p,20,62,4,2,face);
+ fill(p,4,28,4,2,boots);fill(p,20,60,4,2,boots);
  if(style==='hoodie'){fill(p,20,16,8,2,shade(hair,.85));fill(p,22,24,1,3,[35,35,45]);fill(p,25,24,1,3,[35,35,45]);}
  if(style==='futuristic'){fill(p,20,20,1,8,[90,245,255]);fill(p,27,20,1,8,[90,245,255]);}
  if(style==='medieval'){fill(p,23,20,2,12,[185,155,95]);fill(p,22,25,4,1,[75,55,35]);}
